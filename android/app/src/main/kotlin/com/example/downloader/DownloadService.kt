@@ -29,7 +29,6 @@ class DownloadService : Service() {
         private var updated = false
     }
 
-    // خيط واحد = تنزيل واحد ورا التاني
     private val queue = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
     private lateinit var wakeLock: PowerManager.WakeLock
@@ -89,6 +88,7 @@ class DownloadService : Service() {
 
             val request = YoutubeDLRequest(item.url)
             request.addOption("--no-playlist")
+            request.useCookies(applicationContext, item.url)
             request.addOption("-f", "bv*+ba/b")
             val res = if (item.quality == 0) "res" else "res:${item.quality}"
             request.addOption("-S", "$res,vcodec:h264,ext:mp4:m4a")
